@@ -30,6 +30,7 @@ import TrollData from './Troll Pages/TrollData';
 import SideBetSelection from './Begin Year Tools/SideBetSelection';
 import SuperSmashBros from './Begin Year Tools/SuperSmashBros';
 import PostDraftRankings from './Begin Year Tools/PostDraftRankings';
+import KeepingReceipts from './Begin Year Tools/KeepingReceipts';
 
 function generateYearRoute(league: LeagueData, pathSuffix: string, component: React.ReactNode) {
   const path = `/season/${league.season}${pathSuffix}`;
@@ -125,6 +126,8 @@ function LeagueApp() {
           <Route path="/begin-year-tools/side-bet-selection" element={<SideBetSelection />} />
           <Route path="/begin-year-tools/super-smash-bros" element={<SuperSmashBros />} />
           <Route path="/begin-year-tools/post-draft-rankings" element={<PostDraftRankings />} />
+          <Route path="/begin-year-tools/keeping-receipts" element={<KeepingReceipts />} />
+          <Route path="/begin-year-tools/post-draft-rankings-advanced" element={<KeepingReceipts />} />
           {/*Year Pages*/}
           {leagueData.map((leagueYear) => (
             <React.Fragment key={leagueYear.season}>

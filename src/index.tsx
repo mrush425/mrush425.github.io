@@ -2,6 +2,8 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
 import App from './Pages/App';
+import KeepingReceipts from './Pages/Begin Year Tools/KeepingReceipts';
+import KeepingReceiptsVote from './Pages/Begin Year Tools/KeepingReceiptsVote';
 import reportWebVitals from './reportWebVitals';
 import 'bootstrap/dist/css/bootstrap.min.css';
 
@@ -10,7 +12,11 @@ const root = ReactDOM.createRoot(
 );
 root.render(
   <React.StrictMode>
-    <App />
+    {['/begin-year-tools/keeping-receipts', '/begin-year-tools/post-draft-rankings-advanced'].includes(window.location.pathname)
+      ? <KeepingReceipts />
+      : window.location.pathname.startsWith('/vote/')
+        ? <KeepingReceiptsVote />
+        : <App />}
   </React.StrictMode>
 );
 

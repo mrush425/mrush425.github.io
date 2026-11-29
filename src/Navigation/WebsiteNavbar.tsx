@@ -168,6 +168,9 @@ const WebsiteNavBar: React.FC<NavbarProps> = ({ data }) => {
               <Nav.Link as={Link} to="/begin-year-tools/post-draft-rankings" onClick={handleCloseSidebar}>
                 Post Draft Rankings
               </Nav.Link>
+              <Nav.Link as={Link} to="/begin-year-tools/keeping-receipts" onClick={handleCloseSidebar}>
+                Keeping Receipts
+              </Nav.Link>
             </Nav>
           )}
         </Offcanvas.Body>
@@ -248,6 +251,9 @@ const WebsiteNavBar: React.FC<NavbarProps> = ({ data }) => {
               </NavDropdown.Item>
               <NavDropdown.Item as={Link} to="/begin-year-tools/post-draft-rankings">
                 Post Draft Rankings
+              </NavDropdown.Item>
+              <NavDropdown.Item as={Link} to="/begin-year-tools/keeping-receipts">
+                Keeping Receipts
               </NavDropdown.Item>
             </NavDropdown>
           </Nav>
