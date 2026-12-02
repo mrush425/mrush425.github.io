@@ -2,6 +2,7 @@ import MatchupInfo from "./MatchupInfo";
 import NFLStandingEntry from "./NFLStandingEntry";
 import SleeperRoster from "./SleeperRoster";
 import SleeperUser from "./SleeperUser";
+import { TransactionInfo } from "./SleeperTransaction";
 
 
 interface ScoringSettings {
@@ -148,6 +149,7 @@ interface ScoringSettings {
     rosters: SleeperRoster[];
     users: SleeperUser[];
     matchupInfo: MatchupInfo[];
+    transactionInfo?: TransactionInfo[];
     nflStandings?: NFLStandingEntry[];
 
   }

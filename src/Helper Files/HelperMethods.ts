@@ -226,7 +226,18 @@ export const getOverallPlace = (userId: string, season: string): number | undefi
     return numberValue; 
 };
 
-export function getBowlWinner(bowlName: string, data: LeagueData): [SleeperUser|undefined, SleeperUser|undefined, string]{
+export const BOWL_NAMES = [
+  "Troll Bowl", "Bengal Bowl", "Koozie Bowl", "Toilet Bowl", "Diarrhea Bowl", "Butler Bowl",
+] as const;
+
+export function getBowlWeeks(bowlName: string, data: LeagueData): number[] {
+  const start = data.settings.playoff_week_start;
+  return bowlName === "Butler Bowl" || bowlName === "Koozie Bowl"
+    ? [start + 1, start + 2]
+    : [start + 2];
+}
+
+export function getBowlParticipants(bowlName: string, data: LeagueData): [SleeperUser | undefined, SleeperUser | undefined] {
   const selectedSeasonData: PlayoffData | undefined = playoffJsonData.find(d => d['year'].toString() === data.season)
 
   // Initialize the variables with default values
@@ -260,14 +271,18 @@ export function getBowlWinner(bowlName: string, data: LeagueData): [SleeperUser|
     break;
   }
 
-  const playoffStart = data.settings.playoff_week_start;
   const playoffMatchup1: PlayoffMatchup | undefined = selectedSeasonData?.data.find((matchup) => matchup.matchupId.toString() === playoffMatchupId1);
   const playoffMatchup2: PlayoffMatchup | undefined = selectedSeasonData?.data.find((matchup) => matchup.matchupId.toString() === playoffMatchupId2);
 
-  if (playoffMatchup1 && playoffMatchup2) {
-      const user1: SleeperUser|undefined = data.users.find(u => u.user_id === playoffMatchup1.user_id);
-      const user2: SleeperUser|undefined = data.users.find(u => u.user_id === playoffMatchup2.user_id);
-      
+  return [
+    data.users.find(u => u.user_id === playoffMatchup1?.user_id),
+    data.users.find(u => u.user_id === playoffMatchup2?.user_id),
+  ];
+}
+
+export function getBowlWinner(bowlName: string, data: LeagueData): [SleeperUser|undefined, SleeperUser|undefined, string]{
+      const [user1, user2] = getBowlParticipants(bowlName, data);
+      const playoffStart = data.settings.playoff_week_start;
       if(user1 && user2){
         let points1:number = Number(getScoreStringForWeek(user1, playoffStart+2,data));
         let points2:number = Number(getScoreStringForWeek(user2, playoffStart+2,data))
@@ -286,7 +301,6 @@ export function getBowlWinner(bowlName: string, data: LeagueData): [SleeperUser|
               return [user2,user1,winString];
           }
       }
-  }
   return [undefined,undefined,"Season not finished"]; 
 }
 

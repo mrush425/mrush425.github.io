@@ -4,6 +4,7 @@ import LeagueData from "./Interfaces/LeagueData";
 import MatchupInfo from "./Interfaces/MatchupInfo";
 import NFLStandingEntry from "./Interfaces/NFLStandingEntry";
 import PlayerYearStats from "./Interfaces/PlayerYearStats";
+import { TransactionInfo } from "./Interfaces/SleeperTransaction";
 import { populatePositionOrderedLists } from "./Pages/Year Pages/SharedDraftMethods";
 import trollData from './Data/trollData.json'; // Import your trollData.json
 import archivedLeagueData from './Data/Sleeper Data';
@@ -40,7 +41,10 @@ async function getLiveLeagueData(leagueId: string): Promise<LeagueData> {
   leagueJson.nflSeasonInfo = stateJson;
   leagueJson.rosters = rosterJson;
   leagueJson.users = userJson;
-  leagueJson.matchupInfo = await getMatchupData(leagueJson);
+  [leagueJson.matchupInfo, leagueJson.transactionInfo] = await Promise.all([
+    getMatchupData(leagueJson),
+    getTransactionData(leagueJson),
+  ]);
   leagueJson.nflStandings = standings;
 
   return leagueJson;
@@ -52,6 +56,22 @@ export async function getLeagueData(leagueId: string): Promise<LeagueData[]> {
   return [liveLeagueData, ...archivedLeagueData].sort(
     (firstLeague, secondLeague) => Number(secondLeague.season) - Number(firstLeague.season)
   );
+}
+
+export async function getTransactionData(leagueData: LeagueData): Promise<TransactionInfo[]> {
+  const maxWeek = leagueData.settings.playoff_week_start + 2;
+  return Promise.all(Array.from({ length: maxWeek }, async (_, index) => {
+    const week = index + 1;
+    const response = await fetch(`https://api.sleeper.app/v1/league/${leagueData.league_id}/transactions/${week}`);
+    if (!response.ok) {
+      throw new Error(`Could not load ${leagueData.season} week ${week} transactions (HTTP ${response.status}).`);
+    }
+    const transactions = await response.json();
+    if (!Array.isArray(transactions)) {
+      throw new Error(`Invalid ${leagueData.season} week ${week} transaction response.`);
+    }
+    return { week, transactions };
+  }));
 }
 
 

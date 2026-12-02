@@ -19,6 +19,10 @@ const LeagueNavBar: React.FC<LeagueNavBar> = ({ data }) => {
         <span className="btn-full">Bowl History</span>
         <span className="btn-abbrev">Bowls</span>
       </Link>
+      <Link to={`/league-stats/achievements`} className="btn-custom btn btn-sm mr-2">
+        <span className="btn-full">Achievements</span>
+        <span className="btn-abbrev">Achievements</span>
+      </Link>
       <Link to={`/league-stats/league-records`} className="btn-custom btn btn-sm mr-2">
         <span className="btn-full">Records Stats</span>
         <span className="btn-abbrev">Records</span>

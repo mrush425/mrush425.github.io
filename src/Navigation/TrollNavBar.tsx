@@ -27,9 +27,13 @@ const TrollNavBar: React.FC<TrollNavBarProps> = ({ userId, userName, leagueData 
         <span className="btn-full">Best Players</span>
         <span className="btn-abbrev">Best</span>
       </Link>
-      <Link to={`/troll/${userId}/favorite-players`} className="btn-custom btn btn-sm">
+      <Link to={`/troll/${userId}/favorite-players`} className="btn-custom btn btn-sm mr-2">
         <span className="btn-full">Favorite Players</span>
         <span className="btn-abbrev">Fav</span>
+      </Link>
+      <Link to={`/troll/${userId}/achievements`} className="btn-custom btn btn-sm">
+        <span className="btn-full">Achievements</span>
+        <span className="btn-abbrev">Awards</span>
       </Link>
     </div>
   );

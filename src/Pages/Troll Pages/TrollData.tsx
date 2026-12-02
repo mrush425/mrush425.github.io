@@ -7,6 +7,7 @@ import CareerProgression from './CareerProgression';
 import TrollMatchups from './Matchups';
 import BestPlayers from './BestPlayers';
 import FavoritePlayers from './FavoritePlayers';
+import Achievements from './Achievements';
 import '../../Stylesheets/Troll Stylesheets/TrollData.css';
 
 interface TrollDataProps {
@@ -37,6 +38,7 @@ const TrollData: React.FC<TrollDataProps> = ({ data }) => {
           <Route path="/matchups" element={<TrollMatchups userId={trollId} userName={trollName} leagueData={data} />} />
           <Route path="/best-players" element={<BestPlayers userId={trollId} leagueData={data} />} />
           <Route path="/favorite-players" element={<FavoritePlayers userId={trollId} userName={trollName} leagueData={data} />} />
+          <Route path="/achievements" element={<Achievements userId={trollId} userName={trollName} leagueData={data} />} />
         </Routes>
       </div>
     </div>

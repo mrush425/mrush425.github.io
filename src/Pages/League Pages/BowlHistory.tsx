@@ -2,16 +2,12 @@ import React, { useState, useEffect } from 'react';
 import '../../Stylesheets/League Stylesheets/LeagueHome.css';
 import LeagueProps from './LeagueProps';
 import LeagueNavBar from '../../Navigation/LeagueNavBar';
-import { getBowlWinner, isCurrentActiveWeek } from '../../Helper Files/HelperMethods';
+import { BOWL_NAMES, getBowlWeeks, getBowlWinner, isCurrentActiveWeek } from '../../Helper Files/HelperMethods';
 import MatchupDisplay from '../../Components/MatchupDisplay';
 import LeagueData from '../../Interfaces/LeagueData';
 
 const bowlResultIsComplete = (bowl: string, league: LeagueData): boolean => {
-  const playoffStart = league.settings.playoff_week_start;
-  const weeks = bowl === 'Butler Bowl' || bowl === 'Koozie Bowl'
-    ? [playoffStart + 1, playoffStart + 2]
-    : [playoffStart + 2];
-  return weeks.every((week) => !isCurrentActiveWeek(league, week));
+  return getBowlWeeks(bowl, league).every((week) => !isCurrentActiveWeek(league, week));
 };
 
 const getCompletedBowlWinner = (bowl: string, league: LeagueData) =>
@@ -47,15 +43,6 @@ const BowlHistory: React.FC<LeagueProps> = ({ data }) => {
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
-
-  const bowlNames = [
-    'Troll Bowl',
-    'Bengal Bowl',
-    'Koozie Bowl',
-    'Toilet Bowl',
-    'Diarrhea Bowl',
-    'Butler Bowl',
-  ];
 
   const handleWinnerClick = (
     winner: any,
@@ -104,7 +91,7 @@ const BowlHistory: React.FC<LeagueProps> = ({ data }) => {
                 <thead>
                   <tr>
                     <th>Season</th>
-                    {bowlNames.map((bowl) => (
+                    {BOWL_NAMES.map((bowl) => (
                       <th key={bowl}>{bowl}</th>
                     ))}
                   </tr>
@@ -113,7 +100,7 @@ const BowlHistory: React.FC<LeagueProps> = ({ data }) => {
                   {data.map((league, index) => (
                     <tr key={index}>
                       <td>{league.season}</td>
-                      {bowlNames.map((bowl) => {
+                      {BOWL_NAMES.map((bowl) => {
                         const [winner, loser] = getCompletedBowlWinner(bowl, league);
                         return (
                           <td
@@ -152,7 +139,7 @@ const BowlHistory: React.FC<LeagueProps> = ({ data }) => {
               <thead>
                 <tr>
                   <th>Season</th>
-                  {bowlNames.map((bowl) => (
+                  {BOWL_NAMES.map((bowl) => (
                     <th key={bowl}>{bowl}</th>
                   ))}
                 </tr>
@@ -161,7 +148,7 @@ const BowlHistory: React.FC<LeagueProps> = ({ data }) => {
                 {data.map((league, index) => (
                   <tr key={index}>
                     <td>{league.season}</td>
-                    {bowlNames.map((bowl) => {
+                    {BOWL_NAMES.map((bowl) => {
                       const [winner, loser] = getCompletedBowlWinner(bowl, league);
                       return (
                         <td

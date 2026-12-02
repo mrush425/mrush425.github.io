@@ -27,6 +27,7 @@ import PointsStats from './League Pages/PointsStats';
 import OtherStats from './League Pages/OtherStats';
 import FootballPlayerStats from './League Pages/FootballPlayerStats';
 import TrollData from './Troll Pages/TrollData';
+import LeagueAchievements from './League Pages/LeagueAchievements';
 import SideBetSelection from './Begin Year Tools/SideBetSelection';
 import SuperSmashBros from './Begin Year Tools/SuperSmashBros';
 import PostDraftRankings from './Begin Year Tools/PostDraftRankings';
@@ -113,6 +114,7 @@ function LeagueApp() {
           {/*Overall League Data*/}
           <Route path="/league-stats" element={<LeagueHome data={leagueData} />} />
           <Route path="/league-stats/bowl-history" element={<BowlHistory data={leagueData} />} />
+          <Route path="/league-stats/achievements" element={<LeagueAchievements data={leagueData} />} />
           <Route path="/league-stats/league-records" element={<RecordsStats data={leagueData} />} />
           <Route path="/league-stats/league-points" element={<PointsStats data={leagueData} />} />
           <Route path="/league-stats/league-other-stats" element={<OtherStats data={leagueData} />} />

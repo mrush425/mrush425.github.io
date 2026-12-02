@@ -11,6 +11,7 @@ jest.mock('../SleeperApiMethods', () => ({
 
 jest.mock('../Navigation/WebsiteNavbar', () => () => null);
 jest.mock('./Year Pages/YearData', () => () => <div>Year page loaded</div>);
+jest.mock('./League Pages/LeagueAchievements', () => () => <div>League achievements loaded</div>);
 
 const mockedGetLeagueData = getLeagueData as jest.MockedFunction<typeof getLeagueData>;
 
@@ -51,4 +52,12 @@ test('shows a retry action when loading fails', async () => {
 
   expect(await screen.findByText('League of the Trolls Home Page')).toBeInTheDocument();
   expect(mockedGetLeagueData).toHaveBeenCalledTimes(2);
+});
+
+test('opens league achievements from a direct link', async () => {
+  mockedGetLeagueData.mockResolvedValue([]);
+  window.history.pushState({}, '', '/league-stats/achievements');
+  render(<App />);
+  expect(await screen.findByText('League achievements loaded')).toBeInTheDocument();
+  expect(window.location.pathname).toBe('/league-stats/achievements');
 });
