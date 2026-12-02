@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.02d34c20.css",
-    "main.js": "/static/js/main.2f3b8213.js",
+    "main.css": "/static/css/main.3b32fd12.css",
+    "main.js": "/static/js/main.b3ac14fd.js",
     "static/js/787.d4aba7ab.chunk.js": "/static/js/787.d4aba7ab.chunk.js",
     "static/media/2022.jpg": "/static/media/2022.d4b97e1a05ce9f6f7a82.jpg",
     "static/media/2023.jpg": "/static/media/2023.50d047db00e6df531a6b.jpg",
@@ -59,6 +59,7 @@
     "static/media/Lucina.png": "/static/media/Lucina.37685b12c87c25e964ff.png",
     "static/media/R.O.B..png": "/static/media/R.O.B..435f3b7760f837a3c3f8.png",
     "static/media/Marth.png": "/static/media/Marth.68923db05152197cd366.png",
+    "static/media/Browns Helmet.png": "/static/media/Browns Helmet.9e4b585688880311ff2c.png",
     "static/media/Little Mac.png": "/static/media/Little Mac.39e1e57169fea4f30c0c.png",
     "static/media/Villager.png": "/static/media/Villager.9bb6133995b2fc881d18.png",
     "static/media/Toon Link.png": "/static/media/Toon Link.ee696b217df7cdb05b2b.png",
@@ -99,12 +100,12 @@
     "static/media/2020.jpg": "/static/media/2020.be7a0b27f4400a30f6c6.jpg",
     "static/media/Default Team.png": "/static/media/Default Team.b06bca1178e8f1956210.png",
     "index.html": "/index.html",
-    "main.02d34c20.css.map": "/static/css/main.02d34c20.css.map",
-    "main.2f3b8213.js.map": "/static/js/main.2f3b8213.js.map",
+    "main.3b32fd12.css.map": "/static/css/main.3b32fd12.css.map",
+    "main.b3ac14fd.js.map": "/static/js/main.b3ac14fd.js.map",
     "787.d4aba7ab.chunk.js.map": "/static/js/787.d4aba7ab.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.02d34c20.css",
-    "static/js/main.2f3b8213.js"
+    "static/css/main.3b32fd12.css",
+    "static/js/main.b3ac14fd.js"
   ]
 }
