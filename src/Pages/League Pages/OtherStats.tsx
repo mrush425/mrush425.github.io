@@ -20,6 +20,7 @@ import ChargerStats from './Records Stats/ChargerStats';
 import VikingStats from './Records Stats/VikingStats';
 import { LowScorerStats, NegativePointsStats, KickerBoomStats, DefenseBoomStats, NoClothesStats } from './OtherStats/PlayerBustBoomStats';
 import CurrentStreaks from './OtherStats/CurrentStreaks';
+import WinningSeed from './OtherStats/WinningSeed';
 
 
 
@@ -27,6 +28,7 @@ import CurrentStreaks from './OtherStats/CurrentStreaks';
 const STAT_COMPONENTS: OtherStatItem[] = [
     // 2. INSERT THE NEW COMPONENT
     { displayName: 'League Placement Stats', Component: PlaceStats },
+    { displayName: 'Winning Seed', Component: WinningSeed },
     { displayName: 'Money Stats', Component: MoneyStats },
     { displayName: 'Favorite Players', Component: FavoritePlayerStats },
     { displayName: 'Draft Position vs. Place', Component: DraftPositionVsPlace },
