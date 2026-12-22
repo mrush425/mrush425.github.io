@@ -1,0 +1,14 @@
+.App-content {
+  overflow-x: auto;
+}
+
+.App-content :is(div, section):has(> table):not(:where(.sidebet-selection-panel:first-child .sidebet-table-scroll)) {
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.App-content :is(.main-table-pane, .detail-pane, .detail-pane-wrapper) {
+  min-width: 0;
+}
