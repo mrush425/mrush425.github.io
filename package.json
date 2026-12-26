@@ -12,6 +12,7 @@
     "@types/react": "^18.2.21",
     "@types/react-dom": "^18.2.7",
     "bootstrap": "^5.3.8",
+    "qrcode.react": "^4.2.0",
     "react": "^18.2.0",
     "react-bootstrap": "^2.10.10",
     "react-dom": "^18.2.0",
@@ -25,7 +26,9 @@
     "predeploy": "npm run build",
     "deploy": "gh-pages -d build",
     "start": "react-scripts start",
+    "vote:host": "node scripts/keeping-receipts-server.js",
     "build": "react-scripts build",
+    "postbuild": "node scripts/copy-index-to-404.js",
     "test": "react-scripts test",
     "snapshot:sleeper": "node scripts/snapshot-sleeper-data.js",
     "snapshot:sleeper:all": "node scripts/snapshot-sleeper-data.js --all",
@@ -50,6 +53,7 @@
     ]
   },
   "devDependencies": {
+    "@babel/plugin-proposal-private-property-in-object": "^7.21.11",
     "gh-pages": "^6.0.0"
   }
 }

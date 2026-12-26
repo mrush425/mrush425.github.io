@@ -32,6 +32,16 @@ async function findLeagueForSeason(targetSeason) {
   throw new Error(`No league was found for season ${targetSeason}.`);
 }
 
+async function getTransactions(league) {
+  const maxWeek = league.settings.playoff_week_start + 2;
+  return Promise.all(Array.from({ length: maxWeek }, async (_, index) => {
+    const week = index + 1;
+    const transactions = await fetchJson(`https://api.sleeper.app/v1/league/${league.league_id}/transactions/${week}`);
+    if (!Array.isArray(transactions)) throw new Error(`Invalid ${league.season} week ${week} transaction response.`);
+    return { week, transactions };
+  }));
+}
+
 async function buildLeagueSnapshot(league, trollData) {
   const [state, rosters, users, standingsResponse] = await Promise.all([
     fetchJson('https://api.sleeper.app/v1/state/nfl'),
@@ -49,12 +59,12 @@ async function buildLeagueSnapshot(league, trollData) {
   }
 
   const maxWeek = league.settings.playoff_week_start + 2;
-  const matchupInfo = await Promise.all(
+  const [matchupInfo, transactionInfo] = await Promise.all([Promise.all(
     Array.from({ length: maxWeek }, async (_, index) => ({
       week: index + 1,
       matchups: await fetchJson(`https://api.sleeper.app/v1/league/${league.league_id}/matchups/${index + 1}`),
     }))
-  );
+  ), getTransactions(league)]);
 
   const nflStandings = standingsResponse.children.flatMap((conference) =>
     conference.standings.entries.map((entry) => ({
@@ -74,6 +84,7 @@ async function buildLeagueSnapshot(league, trollData) {
     rosters,
     users,
     matchupInfo,
+    transactionInfo,
     nflStandings,
   };
 }
@@ -108,10 +119,32 @@ async function snapshotSeason(season, trollData) {
   console.log(`Saved ${path.join('src', 'Data', 'Sleeper Data', String(season), 'league.json')}`);
 }
 
+async function updateArchivedTransactions(season) {
+  const file = path.join(outputDirectory, String(season), 'league.json');
+  const snapshot = JSON.parse(await fs.readFile(file, 'utf8'));
+  console.log(`Downloading transactions for ${season}...`);
+  snapshot.transactionInfo = await getTransactions(snapshot);
+  await fs.writeFile(file, `${JSON.stringify(snapshot)}\n`);
+}
+
 async function main() {
-  const trollData = JSON.parse(await fs.readFile(trollDataPath, 'utf8'));
   const requestedSeason = getArgument('--season');
 
+  if (process.argv.includes('--transactions-only')) {
+    if (requestedSeason) {
+      await updateArchivedTransactions(requestedSeason);
+    } else if (process.argv.includes('--all')) {
+      const entries = await fs.readdir(outputDirectory, { withFileTypes: true });
+      for (const entry of entries.filter((item) => item.isDirectory() && /^[0-9]{4}$/.test(item.name))) {
+        await updateArchivedTransactions(entry.name);
+      }
+    } else {
+      throw new Error('Specify --season YEAR or --all with --transactions-only.');
+    }
+    return;
+  }
+
+  const trollData = JSON.parse(await fs.readFile(trollDataPath, 'utf8'));
   if (requestedSeason) {
     await snapshotSeason(requestedSeason, trollData);
     return;

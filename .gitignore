@@ -10,6 +10,10 @@
 
 # production
 /build
+/.keeping-receipts-session.json
+/.keeping-receipts-session.json.tmp
+/.post-draft-voting-session.json
+/.post-draft-voting-session.json.tmp
 
 # misc
 .DS_Store
