@@ -35,6 +35,10 @@ const TrollNavBar: React.FC<TrollNavBarProps> = ({ userId, userName, leagueData 
         <span className="btn-full">Achievements</span>
         <span className="btn-abbrev">Awards</span>
       </Link>
+      <Link to={`/troll/${userId}/schedule-analyzer`} className="btn-custom btn btn-sm">
+        <span className="btn-full">Schedule Analyzer</span>
+        <span className="btn-abbrev">Schedule</span>
+      </Link>
     </div>
   );
 };

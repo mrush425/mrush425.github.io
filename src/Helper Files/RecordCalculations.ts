@@ -73,6 +73,51 @@ export const calculateScheduleRecord = (team: SleeperUser, schedule: SleeperUser
 
 }
 
+export interface ScheduleRecordOutcome {
+    schedule: SleeperUser;
+    record: { wins: number; losses: number; ties: number };
+}
+
+export interface ScheduleRecordAnalysis {
+    actual: ScheduleRecordOutcome;
+    average: { wins: number; losses: number; ties: number };
+    againstEveryone: { wins: number; losses: number; ties: number };
+    best: ScheduleRecordOutcome;
+    worst: ScheduleRecordOutcome;
+}
+
+export const analyzeScheduleRecords = (user: SleeperUser, data: LeagueData): ScheduleRecordAnalysis | undefined => {
+    if (data.users.length === 0) return undefined;
+
+    const outcomes: ScheduleRecordOutcome[] = data.users.map((schedule) => {
+        const [wins, losses, ties] = calculateScheduleRecord(user, schedule, data);
+        return { schedule, record: { wins, losses, ties } };
+    });
+    const actual = outcomes.find((outcome) => outcome.schedule.user_id === user.user_id);
+    if (!actual) return undefined;
+
+    const compare = (first: ScheduleRecordOutcome, second: ScheduleRecordOutcome) =>
+        first.record.wins + first.record.ties / 2 -
+        (second.record.wins + second.record.ties / 2);
+    const best = outcomes.reduce((current, outcome) => compare(outcome, current) > 0 ? outcome : current);
+    const worst = outcomes.reduce((current, outcome) => compare(outcome, current) < 0 ? outcome : current);
+    const againstEveryone = outcomes.reduce(
+        (total, outcome) => ({
+            wins: total.wins + outcome.record.wins,
+            losses: total.losses + outcome.record.losses,
+            ties: total.ties + outcome.record.ties,
+        }),
+        { wins: 0, losses: 0, ties: 0 }
+    );
+    const average = {
+        wins: againstEveryone.wins / outcomes.length,
+        losses: againstEveryone.losses / outcomes.length,
+        ties: againstEveryone.ties / outcomes.length,
+    };
+
+    return { actual, average, againstEveryone, best, worst };
+};
+
 export const calculateRecordAsOfWeek = (
   team: SleeperUser,
   asOfWeek: number,

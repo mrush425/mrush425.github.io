@@ -1046,6 +1046,30 @@ class SidebetMethods {
   // POINTS AGAINST BY POSITION (now supports reg/playoffs + bye skip)
   // ===========================================================================
 
+  static UserGamesPlayed(
+    user: SleeperUser,
+    data: LeagueData,
+    includeRegularSeason: boolean = true,
+    includePlayoffs: boolean = false
+  ): number {
+    const teamRosterId = findRosterByUserId(user.user_id, data.rosters)?.roster_id;
+    if (teamRosterId === undefined) return 0;
+
+    return getRelevantMatchups(data, includeRegularSeason, includePlayoffs, true).reduce((games, matchup) => {
+      if (isByeWeekForUser(user.user_id, data, matchup.week)) return games;
+
+      const teamMatchup = matchup.matchups.find((entry) => entry.roster_id === teamRosterId);
+      if (!teamMatchup) return games;
+      const opponentMatchup = matchup.matchups.find(
+        (entry) => entry.matchup_id === teamMatchup.matchup_id && entry.roster_id !== teamRosterId
+      );
+      if (!opponentMatchup || !Number.isFinite(teamMatchup.points) || !Number.isFinite(opponentMatchup.points)) {
+        return games;
+      }
+      return games + 1;
+    }, 0);
+  }
+
   static UserPointsAgainstByPosition(
     position: string,
     user: SleeperUser,
@@ -1117,7 +1141,12 @@ class SidebetMethods {
           includeRegularSeason,
           includePlayoffs
         );
-        sidebetStat.stats_display = (sidebetStat.stat_number).toFixed(2);
+        const pointsDisplay = sidebetStat.stat_number.toFixed(2);
+        const gamesPlayed = this.UserGamesPlayed(sidebetStat.user, data, includeRegularSeason, includePlayoffs);
+        const pointsPerGame = gamesPlayed > 0
+          ? (sidebetStat.stat_number / gamesPlayed).toFixed(2)
+          : 'N/A';
+        sidebetStat.stats_display = `${pointsDisplay} (${pointsPerGame} PPG)`;
         orderedSidebets.push(sidebetStat);
       }
     });

@@ -8,8 +8,6 @@ import SidebetMethods, {
   PositionAgainstWeeklyDetail,
 } from '../../../Helper Files/SidebetMethods';
 
-import { findRosterByUserId, isCurrentActiveWeek } from '../../../Helper Files/HelperMethods';
-
 // =========================================================================
 // TYPES
 // =========================================================================
@@ -69,34 +67,6 @@ const getTeamName = (league: LeagueData, userId: string): string => {
   return u?.metadata?.team_name || `User ${userId.substring(0, 4)}`;
 };
 
-/**
- * Count regular-season games played for a user in a single league/year.
- * One game per week (standard Sleeper setup).
- */
-const getRegularSeasonGamesPlayed = (league: LeagueData, userId: string): number => {
-  const rosterId = findRosterByUserId(userId, league.rosters)?.roster_id;
-  if (!rosterId) return 0;
-
-  const playoffStart = league.settings.playoff_week_start;
-
-  const isCurrentSeason = league.nflSeasonInfo?.season === league.season;
-  const isRegularSeasonNow = league.nflSeasonInfo?.season_type !== 'post';
-
-  const maxWeekExclusive =
-    isCurrentSeason && isRegularSeasonNow
-      ? Math.min(league.nflSeasonInfo.week, playoffStart)
-      : playoffStart;
-
-  let games = 0;
-  league.matchupInfo.forEach((mi) => {
-    if (mi.week >= maxWeekExclusive || isCurrentActiveWeek(league, mi.week)) return;
-    const hasMatchup = mi.matchups.some((m) => m.roster_id === rosterId);
-    if (hasMatchup) games += 1;
-  });
-
-  return games;
-};
-
 // =========================================================================
 // COMPONENT
 // =========================================================================
@@ -139,7 +109,7 @@ const PositionPointsAgainstStats: React.FC<
         if (yearsPlayed < minYears) return;
 
         const pts = SidebetMethods.UserPointsAgainstByPosition(position, u as SleeperUser, league, undefined, includeRegularSeason, includePlayoffs);
-        const games = getRegularSeasonGamesPlayed(league, userId);
+        const games = SidebetMethods.UserGamesPlayed(u as SleeperUser, league, includeRegularSeason, includePlayoffs);
 
         const prev = totals.get(userId) ?? { totalPoints: 0, totalGames: 0 };
         totals.set(userId, {
@@ -238,7 +208,7 @@ const PositionPointsAgainstStats: React.FC<
           includePlayoffs
         );
 
-        const games = getRegularSeasonGamesPlayed(league, userId);
+        const games = SidebetMethods.UserGamesPlayed(u as SleeperUser, league, includeRegularSeason, includePlayoffs);
         if (games <= 0) return;
 
         const avgPerGame = totalPoints / games;

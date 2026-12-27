@@ -21,6 +21,7 @@ import VikingStats from './Records Stats/VikingStats';
 import { LowScorerStats, NegativePointsStats, KickerBoomStats, DefenseBoomStats, NoClothesStats } from './OtherStats/PlayerBustBoomStats';
 import CurrentStreaks from './OtherStats/CurrentStreaks';
 import WinningSeed from './OtherStats/WinningSeed';
+import ShouldHaveBeenYou from './OtherStats/ShouldHaveBeenYou';
 
 
 
@@ -36,6 +37,7 @@ const STAT_COMPONENTS: OtherStatItem[] = [
     { displayName: 'Win/Lose Streaks', Component: StreakComponent },
     { displayName: 'Current Streaks', Component: CurrentStreaks },
     { displayName: 'Helmet Master', Component: HelmetMaster },
+    { displayName: 'Should Have Been You', Component: ShouldHaveBeenYou },
     { displayName: 'The Charger', Component: ChargerStats },
     { displayName: 'The Viking', Component: VikingStats },
     { displayName: 'Low Scorers (<5 pts)', Component: LowScorerStats },
@@ -58,6 +60,7 @@ const STATS_WITH_FILTER = [
     'Win/Lose Streaks',
     'Current Streaks',
     'Helmet Master',
+    'Should Have Been You',
     'The Charger',
     'The Viking',
     'Low Scorers (<5 pts)',

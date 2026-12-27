@@ -1,6 +1,7 @@
 import React from 'react';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import archivedLeagueData from '../../Data/Sleeper Data';
+import LeagueData from '../../Interfaces/LeagueData';
 import YearData from './YearData';
 
 jest.mock('../../Navigation/YearNavBar', () => () => null);
@@ -9,6 +10,7 @@ jest.mock('../../Data/yearSidebets.json', () => [
         { sidebetName: 'The Belt' },
         { sidebetName: 'Tied Award' },
         { sidebetName: 'Pending Award' },
+        { sidebetName: 'The Connar Effect' },
     ] },
 ]);
 jest.mock('../../Helper Files/SidebetMethods', () => ({
@@ -18,6 +20,7 @@ jest.mock('../../Helper Files/SidebetMethods', () => ({
             { displayName: 'The Belt', methodName: 'belt' },
             { displayName: 'Tied Award', methodName: 'tied' },
             { displayName: 'Pending Award', methodName: 'pending' },
+            { displayName: 'The Connar Effect', methodName: 'connar' },
         ],
         belt: () => [{ user: { metadata: { team_name: 'Belt Holder' } }, stats_display: 'Week 1: a matchup' }],
         tied: () => [
@@ -25,6 +28,8 @@ jest.mock('../../Helper Files/SidebetMethods', () => ({
             { user: { metadata: { team_name: 'Second Winner' } }, stats_display: '12 points', stat_number: 12 },
         ],
         pending: () => [],
+        connar: (data: LeagueData) =>
+            jest.requireActual('../../Helper Files/SidebetMethods').default.ConnarEffect(data),
     },
 }));
 
@@ -39,6 +44,7 @@ test('shows sidebet awards separately from the stats, including ties and Belt hi
     expect(within(awards).getByText('First Winner')).toBeInTheDocument();
     expect(within(awards).getByText('Second Winner')).toBeInTheDocument();
     expect(within(awards).getByText('To be decided')).toBeInTheDocument();
+    expect(within(awards).getByText(/\(\d+\.\d{2} PPG\)/)).toBeInTheDocument();
 
     const history = within(awards).getByText('View Belt history');
     const details = history.closest('details');
