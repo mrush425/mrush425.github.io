@@ -28,6 +28,7 @@ import PointBreakdown from './Points Stats/PointBreakdown';
 import PointBreakdownSlider from './Points Stats/PointBreakdownSlider';
 import { BestLowWeek, WorstHighWeek } from './Points Stats/SeasonExtremeWeeks';
 import RidingDefensiveWaivers from './Points Stats/RidingDefensiveWaivers';
+import LowestScoreToMakeChampionship from './Points Stats/LowestScoreToMakeChampionship';
 
 
 
@@ -62,6 +63,7 @@ const POINT_COMPONENTS: PointStatItem[] = [
     { displayName: 'Playoff Average Points Per Game', Component: PlayoffAveragePointsPerGame },
     { displayName: 'Yearly Playoff Average Points Per Game', Component: YearlyPlayoffAveragePointsPerGame },
     { displayName: 'Playoff Teams Average Points', Component: PlayoffTeamsAveragePoints },
+    { displayName: 'Lowest Score to Make the Championship', Component: LowestScoreToMakeChampionship },
     { displayName: 'Weekly Points Leaderboard', Component: WeeklyPointsLeaderboard }, // Example placeholder
     { displayName: 'Weekly Score Averages', Component: WeeklyScoreAverages },
     { displayName: 'Best "Low" Week', Component: BestLowWeek },
